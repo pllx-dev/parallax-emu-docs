@@ -1,0 +1,29 @@
+name: Publish the guides
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Check for private details
+        run: python3 scripts/check_public.py
+      - name: Test the check
+        run: python3 -m unittest discover -s tests
+      - name: Build the site (broken links fail the build)
+        run: |
+          pip install -r requirements.txt
+          mkdocs build --strict
+        if: github.event_name != 'pull_request'
+

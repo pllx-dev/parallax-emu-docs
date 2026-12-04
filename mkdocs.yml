@@ -1,0 +1,25 @@
+site_name: Parallax EMU server guides
+site_description: Free guides for setting up and running a Parallax EMU server (an EverQuest emulator server).
+repo_url: https://github.com/pllx-dev/parallax-emu-docs
+edit_uri: edit/main/docs/
+docs_dir: docs
+theme:
+  name: mkdocs
+  navigation_depth: 2
+markdown_extensions:
+  - toc:
+      permalink: true
+  - tables
+nav:
+  - Home: index.md
+  - Which setup?: setups/index.md
+  - "Home: you and friends": setups/home.md
+  - Home lab: setups/home-lab.md
+  - Join a public login server: setups/join-login-server.md
+  - Public server on a VPS: setups/public-vps.md
+  - Troubleshooting: troubleshooting.md
+  - Credits: credits.md
+validation:
+  links:
+    anchors: warn
+    unrecognized_links: warn
