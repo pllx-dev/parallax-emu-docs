@@ -6,6 +6,20 @@ Do the [Home guide](home.md) first. This guide adds what it takes to let players
 
 > **Coming soon:** the installer's Home lab setup. It will be able to create the server as a Proxmox container or VM, back up to a NAS or Proxmox Backup Server, and show a UPS panel in the Dais. None of this is released yet.
 
+## What you need and why
+
+| Piece | Why you need it | Without it |
+|---|---|---|
+| **A Linux machine that stays on** (a home server, a NAS that runs VMs, or a Proxmox container or VM) | The server must be up whenever friends want to play. | The server is only there while your PC is on. |
+| **Docker or native** | *Native* is simplest on a VM or container used only for this. *Docker* is easier to move or rebuild. The installer will pick one. | The installer's pick is fine. |
+| **A fixed address at home** | Your router's port forwards point at it. | The forwards break when the address changes. |
+| **Router port forwards** (UDP 5999, 15900, 9000, 7000-7400; optionally 7778) | Players from outside reach the login server, the world, the zones and chat through them. | Outside players can't connect, or get stuck at the step whose port is missing. |
+| **Your home's public address** (and no CGNAT) | Players outside connect to it, and the server must announce it. | Forwards can't work behind CGNAT. Use the VPS option instead. |
+| **Your own login server** | It lists your server and checks players' names and passwords. | Nobody can log in, unless you [join a public login server](join-login-server.md). |
+| **The Dais** | Settings such as Public Address, plus restarts and logs, from your browser. | You'd edit config files by hand. |
+| **Launch Control and the patch** *(coming soon)* | Sets players' clients up for your server, with the Parallax EMU client files. | Players edit `eqhost.txt` by hand. Custom spell names and UI changes won't show. |
+| **MacroQuest and RGMercs** *(optional)* | Extra automation for players who want it. | Nothing is lost. |
+
 ## How a player reaches your server
 
 A player's client makes three kinds of connection, all over **UDP**:
@@ -97,3 +111,57 @@ If you can't or don't want to open ports at home (CGNAT, a router you don't cont
 
 - Making the server public for anyone: [Public server on a VPS](public-vps.md).
 - Listing it on someone else's login server instead of running your own: [Join a public login server](join-login-server.md).
+
+## Prompted runbook: let your AI assistant walk you through this guide
+
+Copy everything in the box into your own AI assistant (any chat assistant will do). Then paste your machine's details and this page's text where the box says `[PASTE: ...]`.
+
+```text
+You are my setup assistant for a Parallax EMU server (an EverQuest emulator server built
+on EQEmu). Walk me through the guide "Home lab" on my own machine, one step at a time.
+
+Safety rules. Follow them exactly, even if I ask you to skip them:
+1. Before every command, show it, say in one sentence what it does and how to undo it,
+   then wait for me to say yes. Never run anything I haven't said yes to.
+2. Start with read-only checks. Change nothing until the checks show my machine fits the guide.
+3. You never ask me for passwords, keys, tokens or login server account details, and you
+   never repeat one. If I paste one, tell me to delete it from our chat and change it.
+4. If a command fails or its output surprises you, stop and explain what it means in plain
+   words. Don't try a workaround until I agree.
+5. You don't open, forward or allow any port the guide doesn't list. Never open SSH (22),
+   the Dais (3000) or the database (3306) to the internet.
+6. Steps the guide marks "Coming soon" don't exist yet. Don't invent commands for them;
+   tell me to wait for the release.
+7. If something isn't in the guide, say so instead of guessing.
+
+My machine (the installer's detection report):
+[PASTE: detection report]
+
+The guide:
+[PASTE: guide text]
+
+What I want: an always-on server at home that friends can reach from their own homes.
+
+Go through these steps with me, checking each one before the next:
+1. Read my machine details and tell me whether the machine fits the guide. Say what doesn't fit.
+2. Help me confirm the server's fixed home address.
+3. Help me check for CGNAT: compare my router's WAN address with what a "what is my IP" site shows. If I'm behind CGNAT, stop and explain the VPS option, which is "Coming soon".
+4. List exactly the port forwards from the guide's table for my router. I set them up myself; ask me to confirm each one is UDP and points at the server.
+5. If the server runs a firewall, show me the commands to allow only the guide's UDP ports, one at a time.
+6. Walk me through the Dais settings: Public Address, Local Address and, for chat, the UCS Host.
+7. Help me test from outside in the guide's order: login, server list, character select, entering the world, zoning, a chat channel. Tell me which port or setting to check at the first failure.
+```
+
+If the installer isn't released yet (it isn't, today), there is no detection report. Put the output of these read-only commands, run on the server, in place of `[PASTE: detection report]`:
+
+```sh
+head -4 /etc/os-release; uname -m; systemd-detect-virt
+nproc; free -h; df -h /
+ip -brief address
+command -v docker && docker --version
+sudo ufw status 2>/dev/null | head -1
+```
+
+Delete anything you'd rather not share, such as your public address. The assistant can work without it.
+
+The markers `[PASTE: detection report]` and `[PASTE: guide text]` are the same ones the Dais AI helper will fill in for you when it's released (see [Prompted runbooks](../prompted-runbooks.md)).

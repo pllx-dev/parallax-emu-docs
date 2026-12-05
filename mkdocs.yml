@@ -17,6 +17,11 @@ nav:
   - Home lab: setups/home-lab.md
   - Join a public login server: setups/join-login-server.md
   - Public server on a VPS: setups/public-vps.md
+  - Players:
+      - For players: players/index.md
+      - Launch Control and patches: players/launch-control-and-patches.md
+      - MacroQuest and RGMercs: players/macroquest-rgmercs.md
+  - Prompted runbooks: prompted-runbooks.md
   - Troubleshooting: troubleshooting.md
   - Credits: credits.md
 validation:

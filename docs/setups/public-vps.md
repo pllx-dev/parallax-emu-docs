@@ -6,6 +6,23 @@ In this guide the VPS's public address is `203.0.113.50`. Use your own.
 
 > **Coming soon:** the installer's Public setup, which will apply this plan for you (firewall, Docker publish rules and checks), and a **Public server** page in the Dais that shows each layer below as a live green or red check, with guided "Go public" and "Go private" buttons. Until they are released, this page is the plan to follow by hand.
 
+## What you need and why
+
+| Piece | Why you need it | Without it |
+|---|---|---|
+| **A Linux VPS** (Ubuntu 24.04 or Debian 13) | A rented server with a public address, always on, outside your home. | No public server, unless you run a Home lab and open your home to the internet. |
+| **Docker or native** | The installer will set up either. Docker keeps the game, database and Dais apart, and its profile publishes only the game ports. | With native, the server's firewall alone guards the ports. |
+| **Your provider's cloud firewall** | It drops everything except the game ports before it reaches the server. | Every mistake on the server is exposed to the internet. |
+| **The server's own firewall** (`ufw`) | A second copy of the same rules, on the server. | One layer less. |
+| **The game's UDP ports** (9000, 7000-7400; 5999 and 15900 for your own login; optionally 7778) | The only things players need to reach. | Players can't connect. |
+| **A private VPN** (such as Tailscale) | Your way in for SSH and the admin pages, without opening those ports. | You'd have to open SSH to the internet. Don't. |
+| **A web tunnel with access control** (such as Cloudflare Tunnel and Access) | Puts the Dais and any player website online without opening a web port. | The Dais stays reachable only over the VPN, which is fine. |
+| **A login server** | Your own, or a shared one ([join a public login server](join-login-server.md)). | Nobody can log in. |
+| **The Dais** | Settings, restarts, logs and, later, the Public server page with live checks. | You'd edit config files by hand. |
+| **Off-site backups** | A VPS can be lost. Backups somewhere else let you rebuild. | One failure can lose every character. |
+| **Launch Control and the patch** *(coming soon)* | Sets players' clients up for your server. | Players set `eqhost.txt` by hand. |
+| **MacroQuest and RGMercs** *(optional, for players)* | Extra automation for players who want it. | Nothing is lost. |
+
 ## The security plan
 
 ### The rule in one line
@@ -106,3 +123,58 @@ A large DDoS aimed at the game ports can still take the game down while the atta
 
 - Want your server listed on a shared login server as well? See [Join a public login server](join-login-server.md).
 - Problems: [Troubleshooting](../troubleshooting.md).
+
+## Prompted runbook: let your AI assistant walk you through this guide
+
+Copy everything in the box into your own AI assistant (any chat assistant will do). Then paste your machine's details and this page's text where the box says `[PASTE: ...]`.
+
+```text
+You are my setup assistant for a Parallax EMU server (an EverQuest emulator server built
+on EQEmu). Walk me through the guide "Public server on a VPS" on my own machine, one step at a time.
+
+Safety rules. Follow them exactly, even if I ask you to skip them:
+1. Before every command, show it, say in one sentence what it does and how to undo it,
+   then wait for me to say yes. Never run anything I haven't said yes to.
+2. Start with read-only checks. Change nothing until the checks show my machine fits the guide.
+3. You never ask me for passwords, keys, tokens or login server account details, and you
+   never repeat one. If I paste one, tell me to delete it from our chat and change it.
+4. If a command fails or its output surprises you, stop and explain what it means in plain
+   words. Don't try a workaround until I agree.
+5. You don't open, forward or allow any port the guide doesn't list. Never open SSH (22),
+   the Dais (3000) or the database (3306) to the internet.
+6. Steps the guide marks "Coming soon" don't exist yet. Don't invent commands for them;
+   tell me to wait for the release.
+7. If something isn't in the guide, say so instead of guessing.
+
+My machine (the installer's detection report):
+[PASTE: detection report]
+
+The guide:
+[PASTE: guide text]
+
+What I want: a public server on my VPS that follows the guide's security plan.
+
+Go through these steps with me, checking each one before the next:
+1. Read my machine details and tell me whether the VPS fits the guide.
+2. Go through "Before going public" with me. Don't go on until each item is done, including logging in through my provider's web console.
+3. Tell me exactly which inbound UDP rules to add in my provider's cloud firewall. I do it in the provider's panel. Remind me to check that the firewall is attached to the VPS.
+4. Show me the guide's ufw commands one at a time, and remind me to run them from the provider's console. Include only the optional ports I say I need.
+5. If I use Docker, explain the guide's Docker warning. The Parallax Docker profile is "Coming soon": don't publish ports by hand.
+6. Walk me through Public Address and the UCS Host in the Dais.
+7. Help me check from outside: a client logs in and zones, and TCP 22, 3000 and 3306 are not open (the guide's nmap command, run from another machine).
+8. Finish with the guide's daily and weekly checks, as a short list I can keep.
+```
+
+If the installer isn't released yet (it isn't, today), there is no detection report. Put the output of these read-only commands, run on the server, in place of `[PASTE: detection report]`:
+
+```sh
+head -4 /etc/os-release; uname -m; systemd-detect-virt
+nproc; free -h; df -h /
+ip -brief address
+command -v docker && docker --version
+sudo ufw status 2>/dev/null | head -1
+```
+
+Delete anything you'd rather not share, such as your public address. The assistant can work without it.
+
+The markers `[PASTE: detection report]` and `[PASTE: guide text]` are the same ones the Dais AI helper will fill in for you when it's released (see [Prompted runbooks](../prompted-runbooks.md)).

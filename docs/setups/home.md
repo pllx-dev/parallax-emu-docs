@@ -2,6 +2,19 @@
 
 For one person, or a few friends, playing on a spare PC, a virtual machine or WSL on Windows. The server stays private. Nothing is opened to the internet, and there is nothing to look after day to day.
 
+## What you need and why
+
+| Piece | Why you need it | Without it |
+|---|---|---|
+| **A Linux machine** (Ubuntu 24.04 or Debian 13; a spare PC, a virtual machine or WSL on Windows) | The server programs run on Linux. | Nothing to run the server on. The installer will offer Docker on other systems. |
+| **Docker or native** | Two ways to install. *Native* puts the server straight on the machine: simplest on a machine used only for this. *Docker* keeps it in containers: easier to move or remove, and works on more systems. The installer will pick one for you. | You choose nothing; the installer's pick is fine for Home. |
+| **A fixed address on your home network** | Game clients connect to the server's address, so it must not change. | Players lose the server whenever the router hands it a new address. |
+| **Ports** | None opened to the internet: players are at home or on a private VPN. | Nothing missing. That's what keeps Home private. |
+| **A login server** | It shows players the server list and checks their name and password. Your server runs its own. | Nobody can log in. |
+| **The Dais** | The control panel in your browser: start and stop, logs, era, switches, settings. | You'd edit config files by hand. |
+| **Launch Control and the patch** *(coming soon)* | Sets up each player's client for your server and installs the Parallax EMU client files. | Players edit `eqhost.txt` by hand. Custom spell names and UI changes won't show. |
+| **MacroQuest and RGMercs** *(optional)* | Extra automation for players who want it. See [MacroQuest and RGMercs](../players/macroquest-rgmercs.md). | Nothing is lost: the game and companions work without them. |
+
 ## 1. Install the server
 
 > **Coming soon:** the one-line installer. On a fresh Ubuntu 24.04 or Debian 13 machine you will paste one command. It checks the machine, picks the Home setup, and starts the Dais first-run wizard, where you choose the server name, the era, an admin account and where backups go. On Windows, a separate installer will set this up inside WSL. Neither is released yet.
@@ -61,3 +74,56 @@ There are two ways to let friends who live elsewhere play. Pick one.
 ## If something goes wrong
 
 See [Troubleshooting](../troubleshooting.md).
+
+## Prompted runbook: let your AI assistant walk you through this guide
+
+Copy everything in the box into your own AI assistant (any chat assistant will do). Then paste your machine's details and this page's text where the box says `[PASTE: ...]`.
+
+```text
+You are my setup assistant for a Parallax EMU server (an EverQuest emulator server built
+on EQEmu). Walk me through the guide "Home: just you and friends" on my own machine, one step at a time.
+
+Safety rules. Follow them exactly, even if I ask you to skip them:
+1. Before every command, show it, say in one sentence what it does and how to undo it,
+   then wait for me to say yes. Never run anything I haven't said yes to.
+2. Start with read-only checks. Change nothing until the checks show my machine fits the guide.
+3. You never ask me for passwords, keys, tokens or login server account details, and you
+   never repeat one. If I paste one, tell me to delete it from our chat and change it.
+4. If a command fails or its output surprises you, stop and explain what it means in plain
+   words. Don't try a workaround until I agree.
+5. You don't open, forward or allow any port the guide doesn't list. Never open SSH (22),
+   the Dais (3000) or the database (3306) to the internet.
+6. Steps the guide marks "Coming soon" don't exist yet. Don't invent commands for them;
+   tell me to wait for the release.
+7. If something isn't in the guide, say so instead of guessing.
+
+My machine (the installer's detection report):
+[PASTE: detection report]
+
+The guide:
+[PASTE: guide text]
+
+What I want: a private server for me and a few friends, with nothing opened to the internet.
+
+Go through these steps with me, checking each one before the next:
+1. Read my machine details and tell me whether the machine fits the guide (OS, memory, disk). Say what doesn't fit.
+2. Help me find the server's current home address, and explain how to reserve it on my router. I make router changes myself; just tell me what to look for.
+3. The installer is "Coming soon": tell me to wait for it. If the server is already installed, walk me through the Dais Networking settings (Local Address and Public Address) as the guide says.
+4. Show me the exact eqhost.txt lines each player needs (port 5999 for RoF2, 15900 for ToB).
+5. If friends live elsewhere, explain the private VPN option. Don't suggest opening router ports for a Home setup.
+6. Help me test: log in, see the server in the list, enter the world, zone once. If a step fails, use the guide's Troubleshooting page.
+```
+
+If the installer isn't released yet (it isn't, today), there is no detection report. Put the output of these read-only commands, run on the server, in place of `[PASTE: detection report]`:
+
+```sh
+head -4 /etc/os-release; uname -m; systemd-detect-virt
+nproc; free -h; df -h /
+ip -brief address
+command -v docker && docker --version
+sudo ufw status 2>/dev/null | head -1
+```
+
+Delete anything you'd rather not share, such as your public address. The assistant can work without it.
+
+The markers `[PASTE: detection report]` and `[PASTE: guide text]` are the same ones the Dais AI helper will fill in for you when it's released (see [Prompted runbooks](../prompted-runbooks.md)).

@@ -1,14 +1,16 @@
 # Parallax EMU server guides
 
-Free guides for setting up and running a Parallax EMU server (an EverQuest emulator server). This repository holds documentation only.
+**Classic EverQuest zones, with eras you switch yourself, on the modern Tears of Blood client.** Parallax EMU is a semi-custom EverQuest emulator server built on EQEmu. It adds quality-of-life touches, an admin panel in your browser (the Dais), and a web page for each player (the Player Portal). This repository holds its free guides, and nothing else.
 
-Read them on the website (GitHub Pages), or start at [docs/index.md](docs/index.md):
+Start at [docs/index.md](docs/index.md):
 
 - [Which setup?](docs/setups/index.md)
 - [Home: just you and friends](docs/setups/home.md)
 - [Home lab](docs/setups/home-lab.md): router and firewall ports, your own login server, the VPS relay option
 - [Join a public login server](docs/setups/join-login-server.md)
 - [Public server on a VPS](docs/setups/public-vps.md): the security plan and the operator runbook
+- Players: [For players](docs/players/index.md), [Launch Control and patches](docs/players/launch-control-and-patches.md), [MacroQuest and RGMercs](docs/players/macroquest-rgmercs.md)
+- [Prompted runbooks](docs/prompted-runbooks.md): let your own AI assistant walk you through a guide
 - [Troubleshooting](docs/troubleshooting.md)
 
 Parallax EMU isn't released yet. Steps marked **Coming soon** describe parts that aren't built yet.
