@@ -10,8 +10,9 @@ The Player Portal is your own web page on your server, served by the server's Da
 
 | What | Status |
 |---|---|
-| Sign in, with a two-step code | Working on a test server |
-| Your characters | Working on a test server |
+| **Sign in**, with a two-step code, and see your characters | Player login works on a test server |
+| **Research:** items, NPCs, zones, spells, drops, merchants and quests. It's era-aware: it shows only what your server's era allows, so nothing from a later era gives the future away. | Item research is being built; the rest is coming soon |
+| **Character browser:** a character's gear, AAs, skills, and keys and flags. You choose, for each character, whether others can see it. | Coming soon |
 | **The star chart:** a map of the world's zones and travel routes (boats and ports included), as they are at your server's era | Working on a test server |
 | **My Mercs:** your companions' gear and looks, changed on the page, with the new look in game after the companion respawns | Coming soon |
 | **Parcels** | Coming soon |

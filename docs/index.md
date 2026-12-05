@@ -38,9 +38,11 @@ It's built on [EQEmu](https://github.com/EQEmu/EQEmu), the open-source server th
 
 Your players get their own web page, served by the Dais. *(Being built.)*
 
-- **Their characters,** after signing in with a two-step code. *(Working on a test server.)*
+- **Sign-in and their characters.** Player login works on a test server.
+- **Research:** look up items, NPCs, zones, spells, drops, merchants and quests, like Allakhazam, but era-aware: it shows only what your server's era allows. *(Item research is being built; the rest is coming soon.)*
+- **Character browser:** a character's gear, AAs, skills, and keys and flags, like Magelo. Each player chooses what others can see. *(Coming soon.)*
 - **The star chart:** a map of your world's zones and travel routes, boats and ports included, drawn from your own server's data at its era. *(Working on a test server.)*
-- **My Mercs** (their companions' gear and looks) and **parcels.** *(Coming soon.)*
+- **My Mercs** (companions' gear and looks) and **parcels.** *(Coming soon.)*
 
 More on the [Players](players/index.md) page.
 
